@@ -1,0 +1,47 @@
+name: Build Icon
+
+# Decodes com.doubao/assets/icon.b64 into com.doubao/assets/icon.png and commits it.
+# Keeps the binary icon reproducible in a text-only publishing pipeline.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'com.doubao/assets/icon.b64'
+      - '.github/workflows/build-icon.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-icon-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-icon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Decode icon.png from icon.b64
+        run: |
+          set -euo pipefail
+          test -s com.doubao/assets/icon.b64
+          base64 -d com.doubao/assets/icon.b64 > com.doubao/assets/icon.png
+          ls -l com.doubao/assets/icon.png
+          file com.doubao/assets/icon.png || true
+
+      - name: Commit generated icon
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain com.doubao/assets/icon.png)" ]; then
+            git add com.doubao/assets/icon.png
+            git commit -m "chore(icon): regenerate icon.png from icon.b64 [skip ci]"
+            git push
+          else
+            echo "icon.png is already up to date"
+          fi

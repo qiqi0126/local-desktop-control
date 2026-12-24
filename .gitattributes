@@ -1,0 +1,21 @@
+# Normalize text files; keep binaries intact
+* text=auto
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.exe binary
+*.dll binary
+
+# Do not let Git rewrite PowerShell BOMs accidentally
+*.ps1 -text
+*.psm1 -text
+
+# Markdown / YAML / JSON
+*.md text
+*.yml text
+*.yaml text
+*.json text

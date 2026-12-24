@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "local-desktop-control",
+  "description": "直接操控用户本机 Windows 真实桌面（非虚拟桌面、非云电脑）：截屏观察、OCR 找字、UI 自动化控件树、窗口管理、鼠标键盘精确输入、剪贴板与应用启动，支持批处理与前台校验。用户要求查看或操作本机屏幕、点击界面、填写表单、打开软件或跨应用完成桌面任务时使用。",
+  "extensions": {
+    "com.doubao": {
+      "displayName": {
+        "zh": "本地桌面直控",
+        "en": "Local Desktop Control"
+      },
+      "displayDescription": {
+        "zh": "直接操控你当前这台 Windows 电脑的真实桌面：截屏观察、鼠标键盘输入、窗口与 UI 控件精准操作、OCR 找字、剪贴板和应用启动，支持批处理与前台校验，无需虚拟电脑或云电脑。",
+        "en": "Directly control your real Windows desktop: screenshots, mouse and keyboard input, window management, UI Automation, OCR, clipboard and app launching, with batch execution and foreground guards."
+      },
+      "icon": "./com.doubao/assets/icon.png",
+      "pluginVisiblePlatforms": ["pc"]
+    }
+  }
+}
