@@ -1,7 +1,7 @@
 # 本地桌面直控 · Local Desktop Control
 
 <p align="center">
-  <img src="com.doubao/assets/icon.png" alt="Local Desktop Control icon" width="180" height="180">
+  <img src="https://cdn.jsdelivr.net/gh/qiqi0126/local-desktop-control@main/com.doubao/assets/icon.png" alt="Local Desktop Control icon" width="180" height="180">
 </p>
 
 <p align="center">
@@ -167,7 +167,7 @@ $ocr.lines | ForEach-Object { "$($_.compact) -> ($([int]$_.cx),$([int]$_.cy))" }
 ### 架构总览
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" alt="Architecture diagram" width="900">
+  <img src="https://cdn.jsdelivr.net/gh/qiqi0126/local-desktop-control@main/docs/assets/architecture.svg" alt="Architecture diagram" width="900">
 </p>
 
 ```text
@@ -443,7 +443,7 @@ All input commands accept `--fg-title "<title substring>"`, `--fg-hwnd <handle>`
 ### Architecture Overview
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" alt="Architecture diagram" width="900">
+  <img src="https://cdn.jsdelivr.net/gh/qiqi0126/local-desktop-control@main/docs/assets/architecture.svg" alt="Architecture diagram" width="900">
 </p>
 
 ```text
